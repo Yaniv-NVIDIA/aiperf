@@ -122,6 +122,15 @@ def test_scalar_isl_overrides_yaml(synthetic_yaml: Path) -> None:
     assert resolved.prompts.isl.mean == 256
 
 
+def test_prefix_exact_length_can_be_disabled_under_config(
+    synthetic_yaml: Path,
+) -> None:
+    resolved = dataset(
+        resolve_config(cli(prompt_prefix_exact_length=False), synthetic_yaml)
+    )
+    assert resolved.prefix_prompts.exact_length is False
+
+
 def test_prefix_pool_size_overrides_yaml(synthetic_yaml: Path) -> None:
     resolved = dataset(resolve_config(cli(prompt_prefix_pool_size=7), synthetic_yaml))
     assert resolved.prefix_prompts.pool_size == 7

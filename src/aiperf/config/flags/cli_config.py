@@ -1557,6 +1557,20 @@ class CLIConfig(BaseConfig):
         ),
     ] = 0
 
+    prompt_prefix_exact_length: Annotated[
+        bool,
+        Field(
+            description="Check each generated prefix's token length during pool setup. "
+            "Disabling this can change shared prefix lengths. "
+            "Final prompt length correction still runs.",
+        ),
+        CLIParameter(
+            name=("--prefix-prompt-exact-length",),
+            negative="--no-prefix-prompt-exact-length",
+            group=Groups.PREFIX_PROMPT,
+        ),
+    ] = True
+
     prompt_prefix_shared_system_length: Annotated[
         int | None,
         Field(

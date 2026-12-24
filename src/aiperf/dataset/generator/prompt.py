@@ -462,6 +462,9 @@ class PromptGenerator(BaseGenerator):
         else:
             tokens = self._sample_tokens(length)
 
+        if self.prefix_prompts is not None and not self.prefix_prompts.exact_length:
+            return tokens
+
         text, verified = self._decode_to_exact_len(tokens, length)
         if verified is not None:
             return verified

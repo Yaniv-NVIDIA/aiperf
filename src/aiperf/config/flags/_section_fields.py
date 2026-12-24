@@ -103,6 +103,7 @@ INPUT_FIELDS: frozenset[str] = frozenset(
         "prompt_output_tokens_mean",
         "prompt_output_tokens_stddev",
         "prompt_prefix_pool_size",
+        "prompt_prefix_exact_length",
         "prompt_prefix_length",
         "prompt_prefix_shared_system_length",
         "prompt_prefix_user_context_length",

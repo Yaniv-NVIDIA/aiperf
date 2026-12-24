@@ -943,6 +943,11 @@ The number of tokens in each prefix prompt. This is only used if `--num-prefix-p
 <br/>_Constraints: ≥ 0_
 <br/>_Default: `0`_
 
+#### `--prefix-prompt-exact-length`, `--no-prefix-prompt-exact-length`
+
+Check each generated prefix's token length during pool setup. Disabling this can change shared prefix lengths. Final prompt length correction still runs.
+<br/>_Default: `True`_
+
 #### `--shared-system-prompt-length` `<int>`
 
 Length of shared system prompt in tokens. This prompt is identical across all sessions and appears as a system message. Mutually exclusive with `--prefix-prompt-length`/`--prefix-prompt-pool-size`.
@@ -2613,6 +2618,11 @@ The number of tokens in each prefix prompt. This is only used if `--num-prefix-p
 <br/>_Constraints: ≥ 0_
 <br/>_Default: `0`_
 
+#### `--prefix-prompt-exact-length`, `--no-prefix-prompt-exact-length`
+
+Check each generated prefix's token length during pool setup. Disabling this can change shared prefix lengths. Final prompt length correction still runs.
+<br/>_Default: `True`_
+
 #### `--shared-system-prompt-length` `<int>`
 
 Length of shared system prompt in tokens. This prompt is identical across all sessions and appears as a system message. Mutually exclusive with `--prefix-prompt-length`/`--prefix-prompt-pool-size`.
@@ -4277,6 +4287,11 @@ Number of distinct prefix prompts to generate for K-V cache testing. Each prefix
 The number of tokens in each prefix prompt. This is only used if `--num-prefix-prompts` is greater than zero. Note that due to the prefix and user prompts being concatenated, the number of tokens in the final prompt may be off by one.Mutually exclusive with `--shared-system-prompt-length`/`--user-context-prompt-length`.
 <br/>_Constraints: ≥ 0_
 <br/>_Default: `0`_
+
+#### `--prefix-prompt-exact-length`, `--no-prefix-prompt-exact-length`
+
+Check each generated prefix's token length during pool setup. Disabling this can change shared prefix lengths. Final prompt length correction still runs.
+<br/>_Default: `True`_
 
 #### `--shared-system-prompt-length` `<int>`
 
@@ -6449,6 +6464,11 @@ Number of distinct prefix prompts to generate for K-V cache testing. Each prefix
 The number of tokens in each prefix prompt. This is only used if `--num-prefix-prompts` is greater than zero. Note that due to the prefix and user prompts being concatenated, the number of tokens in the final prompt may be off by one.Mutually exclusive with `--shared-system-prompt-length`/`--user-context-prompt-length`.
 <br/>_Constraints: ≥ 0_
 <br/>_Default: `0`_
+
+#### `--prefix-prompt-exact-length`, `--no-prefix-prompt-exact-length`
+
+Check each generated prefix's token length during pool setup. Disabling this can change shared prefix lengths. Final prompt length correction still runs.
+<br/>_Default: `True`_
 
 #### `--shared-system-prompt-length` `<int>`
 

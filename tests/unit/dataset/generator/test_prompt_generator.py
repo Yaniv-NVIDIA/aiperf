@@ -1397,6 +1397,22 @@ class TestPromptGeneratorPrefixVLLMParity:
             gen.get_random_prefix_prompt_tokens()
         )
 
+    def test_prefix_pool_can_skip_round_trip_but_final_prompt_is_checked(self) -> None:
+        gen = self._make(pool_size=1, length=self.PREFIX_LEN)
+        gen.prefix_prompts.exact_length = False
+        tokenizer = gen.tokenizer
+        with (
+            patch.object(tokenizer, "encode", wraps=tokenizer.encode) as encode,
+            patch.object(tokenizer, "decode", wraps=tokenizer.decode) as decode,
+        ):
+            gen.initialize_prefix_pool()
+            assert len(gen.get_random_prefix_prompt_tokens()) == self.PREFIX_LEN
+            encode.assert_not_called()
+            decode.assert_not_called()
+            content = gen.generate(mean=self.BODY_LEN, stddev=0, with_prefix=True)
+            assert encode.call_count >= 1
+        assert len(tokenizer.encode(content)) == self.PREFIX_LEN + self.BODY_LEN
+
     def test_prefix_pool_encodes_final_text_after_retry_limit(self) -> None:
         gen = self._make(pool_size=1, length=2)
         with patch.object(gen.tokenizer, "encode", return_value=[1, 2, 3]):

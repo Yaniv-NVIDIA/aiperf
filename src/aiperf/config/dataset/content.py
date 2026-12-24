@@ -438,6 +438,15 @@ class PrefixPromptConfig(BaseConfig):
         ),
     ]
 
+    exact_length: Annotated[
+        bool,
+        Field(
+            description="Verify the token length of each generated prefix after a text "
+            "round trip. Disabling this skips the prefix pool check. Final prompt "
+            "length correction still runs.",
+        ),
+    ] = True
+
     shared_system_length: Annotated[
         int | None,
         Field(

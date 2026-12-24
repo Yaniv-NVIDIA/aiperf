@@ -95,6 +95,8 @@ def _build_prefix_prompts(cli: CLIConfig) -> dict[str, Any]:
     out: dict[str, Any] = {}
     if "prompt_prefix_pool_size" in s:
         out["pool_size"] = cli.prompt_prefix_pool_size
+    if "prompt_prefix_exact_length" in s:
+        out["exact_length"] = cli.prompt_prefix_exact_length
     if "prompt_prefix_length" in s:
         out["length"] = cli.prompt_prefix_length
     if (
@@ -610,6 +612,10 @@ def apply_implicit_media_batch_override(
 
 
 _FILE_DATASET_INCOMPATIBLE_TRIGGERS: tuple[tuple[str, str], ...] = (
+    (
+        "prompt_prefix_exact_length",
+        "--prefix-prompt-exact-length/--no-prefix-prompt-exact-length",
+    ),
     (
         "prompt_prefix_length",
         "--prompt-prefix-length/--prefix-prompt-length",
